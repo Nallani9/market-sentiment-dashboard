@@ -1,0 +1,2 @@
+# Install the checkout and its dependencies. Versions are in pyproject.toml.
+-e .

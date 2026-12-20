@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+for runner in .venv/Scripts/python.exe .venv/bin/python python3 python; do
+    if command -v "$runner" >/dev/null 2>&1; then
+        exec "$runner" -I scripts/check_secrets.py
+    fi
+done
+echo "Credential check needs Python 3.11+. Create the project .venv first." >&2
+exit 1
